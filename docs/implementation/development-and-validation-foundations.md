@@ -192,7 +192,7 @@ This is the current validation baseline for the Posts service only. The other fi
 | Observed runtime | Node.js `v22.12.0`, npm `10.9.0` on the implementation machine. These are observations only; no runtime pin was added. The Node.js `22.23.5` / npm `10.9.9` proposal in Section 3 remains unapproved. |
 | Test runner | Node.js built-in `node:test` and `node:assert/strict`; no test dependency added. |
 | Test scope | Tests cover the existing `PORT` parsing/validation only: default port `4000`, valid TCP port bounds, and invalid values. No post routes or business behavior exist, so none is claimed or tested. |
-| Lint and format | Biome `2.6.9`, pinned exactly as a Posts development dependency. Lint and formatting use the recommended Biome rules and the existing two-space/single-quote JavaScript style. |
+| Lint and format | Biome `2.6.9`, pinned exactly as a Posts development dependency. Lint and formatting use the recommended Biome rules, existing two-space/single-quote JavaScript style, and platform-native line endings. |
 | npm scripts | `npm test`, `npm run lint`, `npm run format`, and `npm run format:check`; existing `npm start` and `npm run dev` remain unchanged. |
 | Dependency audit limitation | `npm audit` reported two moderate findings in the existing Nodemon/minimatch dependency chain, including GHSA-g3hv-75wg-m249. This task did not update those dependencies; track that remediation separately. |
 
