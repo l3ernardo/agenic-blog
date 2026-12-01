@@ -1,0 +1,115 @@
+name: Bug report
+description: Report unexpected behavior in the application or repository workflow.
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this for behavior that is not working as expected. For a requested behavior change, use the Engineering work form. Search existing issues first; do not include secrets or sensitive data in logs.
+  - type: input
+    id: summary
+    attributes:
+      label: Bug summary
+      description: Describe the unexpected behavior in one sentence.
+      placeholder: What is failing?
+    validations:
+      required: true
+  - type: dropdown
+    id: component
+    attributes:
+      label: Affected component
+      description: Choose the closest area, or select Other / unsure.
+      options:
+        - Client
+        - Posts service
+        - Comments service
+        - Event Bus
+        - Moderation service
+        - Query service
+        - Repository documentation or tooling
+        - Other / unsure
+    validations:
+      required: true
+  - type: textarea
+    id: expected_behavior
+    attributes:
+      label: Expected behavior
+      description: What should happen?
+      placeholder: Describe the expected result.
+    validations:
+      required: true
+  - type: textarea
+    id: actual_behavior
+    attributes:
+      label: Actual behavior
+      description: What happened instead? Include any visible error message.
+      placeholder: Describe the observed result.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction_steps
+    attributes:
+      label: Steps to reproduce
+      description: Provide the smallest sequence that reproduces the problem. If it is intermittent or not reproducible, say so and describe what you observed.
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: textarea
+    id: affected_scope
+    attributes:
+      label: Affected behavior and known scope
+      description: Identify the affected behavior and any known boundaries. If scope is not yet clear, say so.
+    validations:
+      required: false
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Add relevant runtime, browser, operating system, version, or commit details, if known.
+      placeholder: Leave blank if not applicable or unknown.
+    validations:
+      required: false
+  - type: textarea
+    id: impact
+    attributes:
+      label: Impact and workaround
+      description: Who or what is affected? Is there a workaround?
+    validations:
+      required: false
+  - type: textarea
+    id: related_context
+    attributes:
+      label: Parent Epic, dependencies, or related requirements
+      description: Add references and explain any blocking or dependency relationship if known.
+      placeholder: |
+        Parent Epic:
+        Depends on / blocks:
+        Requirements or related issues:
+    validations:
+      required: false
+  - type: textarea
+    id: resolution_check
+    attributes:
+      label: How should the fix be verified?
+      description: State the result or check that would demonstrate the problem is resolved. If you are unsure, say so for triage.
+      placeholder: Describe a verification result, regression check, or reproduction that should no longer fail.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Logs, screenshots, or other evidence
+      description: Include relevant non-sensitive output or links. Redact secrets and personal data.
+    validations:
+      required: false
+  - type: textarea
+    id: approval_points
+    attributes:
+      label: Open decisions or human approvals
+      description: Note product or technical decisions that may need human input, if known.
+    validations:
+      required: false

@@ -1,0 +1,87 @@
+name: Engineering work
+description: Propose a bounded feature or engineering story, including non-code work.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this for planned feature or engineering work. Select the closest work type so the requested validation can fit the task. This form does not approve product or technical decisions.
+  - type: dropdown
+    id: work_type
+    attributes:
+      label: Work type
+      description: Choose the closest type; use Other if none fits.
+      options:
+        - Feature
+        - Engineering or maintenance
+        - Documentation
+        - Investigation
+        - Configuration
+        - Testing or validation
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: objective_context
+    attributes:
+      label: Objective and context
+      description: State the outcome and the relevant product, technical, or discovery context.
+      placeholder: |
+        Objective:
+        Context and relevant requirements or documents:
+    validations:
+      required: true
+  - type: input
+    id: parent_epic
+    attributes:
+      label: Parent Epic
+      description: Enter the GitHub issue reference, or None if this work is standalone. This records a reference; it does not create a GitHub parent relationship.
+      placeholder: "#53 - EPIC-09, or None"
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies
+      description: List blocking or blocked-by issue references and explain the relationship, or enter None.
+      placeholder: |
+        Depends on:
+        Blocks:
+        Or: None
+    validations:
+      required: true
+  - type: textarea
+    id: scope_exclusions
+    attributes:
+      label: Scope and explicit exclusions
+      description: Separate what this story includes from what it intentionally excludes.
+      placeholder: |
+        In scope:
+        Out of scope:
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance_criteria
+    attributes:
+      label: Acceptance criteria
+      description: List observable outcomes that can be reviewed or verified.
+      placeholder: |
+        - [ ] Given ..., when ..., then ...
+        - [ ] ...
+    validations:
+      required: true
+  - type: textarea
+    id: validation
+    attributes:
+      label: Validation expectations
+      description: Describe evidence appropriate to this work type. Include commands where relevant; documentation or investigation work may use reviewable artifacts instead.
+      placeholder: State what should be checked and what evidence demonstrates completion. If a check does not apply, explain why.
+    validations:
+      required: true
+  - type: textarea
+    id: approvals
+    attributes:
+      label: Human decisions or approval points
+      description: List decisions that need human approval before implementation, or enter None.
+      placeholder: State the decision and approval needed, or None.
+    validations:
+      required: true
