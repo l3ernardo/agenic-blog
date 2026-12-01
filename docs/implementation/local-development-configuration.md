@@ -1,20 +1,20 @@
 # Local Development Configuration and Service Connectivity Conventions
 
 **Status:** Proposed conventions (Task #11)  
-**Scope:** Configuration and documentation only — no application initialization, no source code, no dependencies, no npm scripts, no runtime implementation.  
+**Scope:** Configuration and documentation only for Task #11; that task made no application initialization, source code, dependency, npm script, or runtime changes.
 **Dependencies:** [Task #9 — Confirm technology stack](../discovery/technology-stack.md), [Task #10 — Establish application project structure](./project-structure.md).  
 **Evidence base:** [Issue #9 investigation results](../discovery/issue-9-investigation-results.md), [Issue #10 structure verification](../discovery/issue-10-structure-verification.md), read-only inspection of legacy source at `C:\Users\bernlt\OneDrive\Desktop\Projetos\blog`.
 
 ## Purpose
 
-Define a consistent local development configuration contract for the six application components before application implementation begins. This document establishes conventions for ports, environment variables, service connectivity, and startup order. It does **not** make the applications runnable and does **not** claim runtime connectivity has been tested.
+This document records a local development configuration contract established before application implementation began. It establishes conventions for ports, environment variables, service connectivity, and startup order. It does **not** make the applications runnable or claim runtime connectivity has been tested. Task #13 later initialized the Posts service; its current status is documented in [development-and-validation-foundations.md](./development-and-validation-foundations.md).
 
 ## 1. Local Service Topology
 
 | Component | Expected local port | Classification | Evidence |
 |---|---:|---|---|
 | Client | 3000 | Legacy-verified (CRA/k8s convention) | Legacy `client/package.json` uses `react-scripts start` (CRA default dev port 3000); legacy `infra/k8s/client-depl.yaml` exposes `client-srv` port 3000; legacy `infra/k8s/ingress-srv.yaml` routes `/` to `client-srv:3000`. Port is not explicitly pinned in legacy package.json. |
-| Posts | 4000 | Legacy-verified | Legacy `posts/index.js`: `app.listen(4000)`; legacy `infra/k8s/posts-depl.yaml` / `posts-srv.yaml` port 4000. |
+| Posts | 4000 | Legacy-verified and implemented | Legacy `posts/index.js` and Kubernetes manifests use port 4000. Task #13 records the new service's default port and `PORT` override behavior. |
 | Comments | 4001 | Legacy-verified | Legacy `comments/index.js`: `app.listen(4001)`; legacy `infra/k8s/comments-depl.yaml` port 4001. |
 | Query | 4002 | Legacy-verified | Legacy `query/index.js`: `app.listen(4002)`; legacy `infra/k8s/query-depl.yaml` port 4002. |
 | Moderation | 4003 | Legacy-verified | Legacy `moderation/index.js`: `app.listen(4003)`; legacy `infra/k8s/moderation-depl.yaml` port 4003. |
@@ -23,7 +23,7 @@ Define a consistent local development configuration contract for the six applica
 **Notes:**
 - All six port values match the existing Issue #9 investigation and legacy source/k8s manifests. No port was inferred from unrelated defaults.
 - The Client port is the CRA development-server default and is corroborated by legacy Kubernetes manifests; it should be treated as an expected convention unless a future implementation explicitly configures `PORT`.
-- The current `agenic-blog` repository contains scaffold directories only; no application listens on these ports yet.
+- At the time of Task #11, the repository contained scaffolds only. Task #13 later initialized Posts; the other five components remain uninitialized.
 
 ## 2. Backend Service Connectivity — Environment Variables
 
@@ -95,20 +95,20 @@ The following startup order is a **proposed convention** for local development. 
 | Env var loading mechanism | Unresolved | How `.env` files are loaded (e.g., dotenv, shell export, script tooling) is not defined here. | Task #12/#13 implementation. |
 | Default/fallback behavior | Unresolved | Whether future code should default to legacy k8s URLs, localhost URLs, or fail fast when variables are missing is not decided. | Implementation task; requires compatibility decision. |
 | Client base URL granularity | Proposed | Three separate `REACT_APP_*_BASE_URL` variables avoid a local reverse proxy. Alternative designs (single base URL + proxy) are out of scope. | Confirm during client implementation. |
-| Port configurability | Assumption | Services may also support `PORT`/service-specific port vars in implementation; only communication target URLs are defined here. | Implementation task. |
-| Independent runnability | Not claimed | Current repository has scaffold only; this document does not claim components can be installed, started, or connected. | Task #12/#13 and later epics. |
+| Port configurability | Implemented for Posts; other services TBD | Posts reads `PORT`, defaults to `4000`, and validates the TCP port range, as recorded by Task #13. | Decide port configuration for each service as it is initialized. |
+| Independent runnability | Posts initialized; other components not claimed | Task #13 records Posts startup evidence. This document does not claim that other components can be installed, started, or connected. | Later service implementation tasks. |
 | Legacy `posts.com` / ingress | Legacy constraint | Legacy client hardcodes `posts.com` and relies on ingress path routing. Local convention replaces this with direct base URLs; no hosts-file or ingress setup is required by this convention. | Client implementation must apply the convention. |
 
 ## 7. What Is Not Yet Implemented
 
-- No application source code exists in the six component directories (scaffolds only).
-- No `package.json` dependencies or npm scripts have been added for runnable apps.
-- No environment-variable loading or URL configuration is implemented in code.
+- Posts has a minimal listener and port validation; the other five component directories remain uninitialized.
+- Posts has dependencies and npm scripts; the other five apps do not yet have runnable dependencies or scripts.
+- No `.env`-file loader or service URL configuration is implemented; Posts reads `PORT` from `process.env` as recorded by Task #13.
 - No service-to-service HTTP communication is implemented.
 - No Docker Compose, Kubernetes, ingress, or reverse-proxy setup is added for local dev.
 - No Node.js/npm version is selected or pinned.
-- No linting, testing, build validation, or CI pipeline is configured.
-- No claim is made that components can start, communicate, or pass acceptance tests.
+- Posts has a focused test/lint/format baseline recorded in [development-and-validation-foundations.md](./development-and-validation-foundations.md); the other apps and CI remain uncovered.
+- Task #13 records Posts startup validation. No claim is made that the other components can start, communicate, or pass acceptance tests.
 
 ## 8. Evidence Cross-Check
 
@@ -124,4 +124,4 @@ The following startup order is a **proposed convention** for local development. 
 | Legacy event-bus fanout URLs | `posts-clusterip-srv:4000`, `comments-srv:4001`, `query-srv:4002`, `moderation-srv:4003` | Verified in legacy `event-bus/index.js`. |
 | Legacy client URLs | `http://posts.com/posts/create`, `http://posts.com/posts`, `http://posts.com/posts/${postId}/comments` | Verified in legacy `PostCreate.js`, `PostList.js`, `CommentCreate.js`. |
 | Proposed env var names | Not in legacy | No `process.env`/`REACT_APP_*` usage found in inspected legacy app source; documented as proposed conventions. |
-| No source/runtime changes | Confirmed by git diff | This task updates documentation only. |
+| Task #11 source/runtime changes | None | Task #11 updated documentation only. |

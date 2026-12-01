@@ -4,7 +4,7 @@ This repository is an Agentic Engineering Lab for studying and applying AI-first
 
 ## Status
 
-Project foundation in progress. The six application components are scaffolded but **not yet initialized or runnable**. No application source code, dependencies, or runtime configuration has been implemented as part of the initial scaffold.
+Project foundation in progress. The Posts service has a minimal runnable Express server and local validation baseline. It does not yet implement post behavior. The other five application components remain scaffolds.
 
 ## Local Development Configuration
 
@@ -17,13 +17,17 @@ Local development conventions (ports, service connectivity, environment variable
 | Component | Expected port | Status |
 |---|---:|---|
 | Client | 3000 | Convention (CRA/k8s-verified) |
-| Posts | 4000 | Legacy-verified |
+| Posts | 4000 | Implemented default; `PORT` override supported |
 | Comments | 4001 | Legacy-verified |
 | Query | 4002 | Legacy-verified |
 | Moderation | 4003 | Legacy-verified |
 | Event Bus | 4005 | Legacy-verified |
 
-> These are configuration conventions only. See the linked document for evidence, proposed environment variables, assumptions, and boundaries.
+> Posts port behavior is implemented; the other entries remain expected local conventions. See the linked document for evidence, proposed environment variables, assumptions, and boundaries.
+
+### Posts validation commands
+
+From `posts/`, run `npm test`, `npm run lint`, and `npm run format:check`. These checks cover the current Posts foundation only; they do not validate post business behavior or the other application components.
 
 ## Key Documentation
 

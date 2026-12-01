@@ -14,7 +14,7 @@ This document establishes lightweight development conventions and a practical va
 - **Expected after initialization:** planned convention/command for future implementation tasks; not currently runnable.
 - **Proposed/recommended:** selected or recommended by this document; requires human review where noted.
 
-The current repository is scaffolded but not initialized: each app directory contains a placeholder `package.json` (`name`, `private: true`) and `src/.gitkeep`; the client also has `public/.gitkeep`. No app dependencies, npm scripts, source code, tests, lint/format config, or CI workflows exist.
+At the time this document was established for Task #12, all six app directories were placeholders. Task #13 initialized the Posts service, and Task #57 establishes its validation baseline. Current Posts status is recorded in Section 9; the other five components remain uninitialized.
 
 ## 2. Repository and Application Conventions
 
@@ -90,7 +90,7 @@ Architecture boundary: preserve the approved React frontend + five independent N
 - **Legacy Docker baseline:** Legacy Dockerfiles used unpinned `node:alpine`; this document does not change Docker configuration.
 - **Exact npm for other Node 22 patches:** If a different Node 22.x patch is used, use its bundled npm and record the deviation.
 
-## 4. Per-Application Command Matrix
+## 4. Initial Per-Application Command Matrix (Task #12 baseline)
 
 Status legend: **Legacy verified** = observed in legacy manifest/config; **Expected after initialization** = planned for new repo, not currently runnable; **Unavailable** = cannot execute now due to missing app/tooling; **Executed** = run during this task with recorded result.
 
@@ -103,7 +103,7 @@ Status legend: **Legacy verified** = observed in legacy manifest/config; **Expec
 | Moderation | `npm install` | `npm run dev` (expected) | `npm start` (expected) | Not applicable | Not configured | Not configured | Not configured | Legacy verified: `start: nodemon index.js`; **Expected after initialization**; **Unavailable** now. |
 | Query | `npm install` | `npm run dev` (expected) | `npm start` (expected) | Not applicable | Not configured | Not configured | Not configured | Legacy verified: `start: nodemon index.js`; **Expected after initialization**; **Unavailable** now. |
 
-**Command execution record (this task):** No application install/start/build/test/lint/format commands were executed because applications are not initialized. Documentation validation commands executed: `git status --short`, `git diff --stat`, file inspection, and web-source retrieval for runtime compatibility evidence.
+**Task #12 command execution record:** No application install/start/build/test/lint/format commands were executed because applications were not initialized at that time. Documentation validation commands executed: `git status --short`, `git diff --stat`, file inspection, and web-source retrieval for runtime compatibility evidence.
 
 ## 5. Validation Baseline Checklist
 
@@ -146,7 +146,9 @@ Use this checklist for future implementation tasks. Record exact commands, obser
 
 **Important:** Successful startup or build does not establish functional correctness. Smoke checks prove process startup/reachability only unless broader behavior is explicitly tested.
 
-## 6. Current Tooling and Validation Gaps
+## 6. Tooling and Validation Gaps at the Initial Baseline (Task #12)
+
+The following gaps describe the repository state when Task #12 was completed. See Section 9 for the current Posts validation baseline.
 
 | Gap | Current state (verified) | Impact |
 |---|---|---|
@@ -164,13 +166,13 @@ Use this checklist for future implementation tasks. Record exact commands, obser
 | Item | Type | Detail | Recommended next step |
 |---|---|---|---|
 | Node 22.23.5 / npm 10.9.9 selection | Proposed decision | Compatible by evidence, but not human-approved; CRA5 is old and may have edge cases on newer Node. | Human review/approval before pinning or broad adoption. |
-| `start` vs `dev` scripts for backends | Unresolved convention | Legacy used `start: nodemon index.js`. Task #13 prompt proposes `start: node src/index.js`, `dev: nodemon src/index.js`. | Approve per-task convention; document deviation from legacy when applied. |
-| Entry-point path | Unresolved convention | Legacy used root `index.js`; scaffold has `src/`. `src/index.js` is consistent with scaffold. | Confirm in Task #13 and reuse for other services. |
-| Lockfile policy | Unresolved | `package-lock.json` expected after install; commit policy should be explicit. | Confirm during Task #13. |
+| `start` vs `dev` scripts for backends | Implemented for Posts; future apps TBD | Posts uses `start: node src/index.js` and `dev: nodemon src/index.js`, as recorded by Task #13. | Reuse these script names when other services are initialized, unless a task-approved decision differs. |
+| Entry-point path | Implemented for Posts; future apps TBD | Posts uses `src/index.js`; the other app directories remain uninitialized. | Reuse this path when other services are initialized, unless a task-approved decision differs. |
+| Lockfile policy | Posts has a committed lockfile; project-wide convention unresolved | Task #13 committed a `package-lock.json` for Posts. | Confirm whether other apps should commit npm lockfiles when they are initialized. |
 | CRA5 on Node 22 | Risk | Engine allows >=14; runtime issues possible with old transitive tooling. | Smoke-test client on selected Node when client is initialized. |
-| Lint/format/CI tooling | Deferred gap | No tooling added now by design. | Separate approved tasks/decisions. |
+| Lint/format/CI tooling | Posts baseline implemented by Task #57; other apps and CI remain uncovered | Posts uses Node's built-in test runner and pinned Biome; see Section 9. | Apply the same check names to each app as it is initialized; CI remains a separate task. |
 
-## 8. Validation Performed (This Task)
+## 8. Validation Performed (Task #12)
 
 | Check | Result | Notes |
 |---|---|---|
@@ -180,3 +182,32 @@ Use this checklist for future implementation tasks. Record exact commands, obser
 | Git diff/status inspection | Completed | Only intended documentation files changed; no app manifests/source/deps/tooling modified. |
 | npm install/start/build/test | Not executed | Applications uninitialized; execution would be invalid/misleading. |
 | Lint/format/CI runs | Not executed | No tooling established. |
+
+## 9. Task #57 Posts Validation Baseline
+
+This is the current validation baseline for the Posts service only. The other five application components have no implementation or validation tooling yet.
+
+| Area | Current baseline |
+|---|---|
+| Observed runtime | Node.js `v22.12.0`, npm `10.9.0` on the implementation machine. These are observations only; no runtime pin was added. The Node.js `22.23.5` / npm `10.9.9` proposal in Section 3 remains unapproved. |
+| Test runner | Node.js built-in `node:test` and `node:assert/strict`; no test dependency added. |
+| Test scope | Tests cover the existing `PORT` parsing/validation only: default port `4000`, valid TCP port bounds, and invalid values. No post routes or business behavior exist, so none is claimed or tested. |
+| Lint and format | Biome `2.6.9`, pinned exactly as a Posts development dependency. Lint and formatting use the recommended Biome rules and the existing two-space/single-quote JavaScript style. |
+| npm scripts | `npm test`, `npm run lint`, `npm run format`, and `npm run format:check`; existing `npm start` and `npm run dev` remain unchanged. |
+| Dependency audit limitation | `npm audit` reported two moderate findings in the existing Nodemon/minimatch dependency chain, including GHSA-g3hv-75wg-m249. This task did not update those dependencies; track that remediation separately. |
+
+### Task #57 verification record
+
+Commands were run from `posts/`.
+
+| Command | Result |
+|---|---|
+| `npm test` | Passed: 3 tests, 0 failures. |
+| `npm run lint` | Passed: Biome checked 3 files with no diagnostics. |
+| `npm run format:check` | Passed: Biome checked 3 files; no formatting changes needed. |
+| `node --check src/index.js`, `node --check src/port.js`, `node --check test/port.test.js` | Passed: all files parsed successfully. |
+| `node src/index.js` with `PORT` unset | Passed: service reported listening on port `4000`; the smoke-test process was stopped afterward. |
+| `$env:PORT='invalid'; node src/index.js` | Rejected as expected: exit code 1 and the existing invalid-port message. |
+| `npm audit` | Reported 2 moderate findings in the pre-existing Nodemon/minimatch dependency chain; no remediation performed in this task. |
+
+The same script names are the intended convention for other applications as they are initialized, but this Task #57 change configures and validates Posts only. It does not establish CI or claim coverage for uninitialized services or client behavior.
