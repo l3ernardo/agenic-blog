@@ -148,7 +148,19 @@ The exact order of parallel work should be refined during task decomposition.
 
 Stories and detailed engineering tasks will be added progressively after reviewing each Epic.
 
-## 5. Jira Migration
+## 5. Traceability and Documentation Naming
+
+Each implementation change should be traceable to its GitHub issue and parent Epic, where applicable. A single issue may cover multiple files and commits; individual files do not need separate issues.
+
+Task-specific implementation documents stored under `docs/implementation/` should use this filename pattern:
+
+`epic-<nn>-issue-<number>-<short-title>.md`
+
+Use the two-digit Epic number, the GitHub issue number, and a concise lowercase kebab-case title. For example, an implementation document for issue #56 under EPIC-09 could be named `epic-09-issue-56-create-pull-request-template.md`.
+
+This convention applies to task-specific documentation only. Do not apply it to source files or filenames required by tools and platforms, such as `.github/pull_request_template.md`. Keep descriptive names for general implementation guidance that is not specific to one issue.
+
+## 6. Jira Migration
 
 When Jira becomes available:
 
@@ -159,7 +171,7 @@ When Jira becomes available:
 - Preserve references to requirements and architecture documentation.
 - Use Jira as the source of truth for work status and ownership.
 
-## 6. Important Boundaries
+## 7. Important Boundaries
 
 This breakdown follows Stage 1 — Baseline Reproduction.
 
