@@ -1,96 +1,73 @@
-# AGENTS.md
+# Agent Instructions
 
-## 1. Project Overview
+## 1. Project Context
 
-This project is the Agentic Engineering Lab, a practical learning environment for studying and applying AI-first software development and agentic engineering principles.
+This repository is the Agentic Engineering Lab: a learning project rebuilding an event-driven blog while studying AI-first software development. The goal is to preserve the legacy application's essential architecture and behavior for the initial baseline, then consider improvements through explicit human decisions.
 
-The initial experiment is to rebuild an existing event-driven blog application using an incremental, AI-first Software Development Lifecycle (SDLC).
+Humans own product intent, material scope and architecture decisions, risk acceptance, review, and final acceptance. Agents may investigate, plan, implement bounded work, validate it, and report evidence.
 
-The objective is to learn how humans and AI agents collaborate across product discovery, requirements, architecture, implementation, testing, and deployment.
+## 2. Project Boundaries
 
-## 2. Experiment Objectives
-
-- Apply AI-first engineering practices to a real software project.
-- Explore how AI can participate in different SDLC activities.
-- Learn how to provide effective context and bounded responsibilities to AI assistants and agents.
-- Evaluate AI-generated decisions and outputs through human review and technical validation.
-- Introduce agents, skills, and automation progressively as the project evolves.
-- Document lessons learned and continuously improve the engineering workflow.
-
-## 3. Project Boundaries
-
-- The original blog application exists in a separate repository and is strictly read-only.
-- Use the original application only as a reference for understanding existing functionality, architecture, and implementation.
-- All new development and documentation must happen in this repository.
-- Do not modify, delete, or overwrite files in the original application.
-- Initially preserve the original application's architectural direction and core implementation characteristics.
-- Do not introduce architectural improvements or additional product capabilities without an explicit decision and documented rationale.
-
-## 4. Engineering Principles
-
-- **Context before execution:** Inspect relevant project documentation before starting a task.
-- **Human accountability:** Humans own product decisions, requirements approval, architecture decisions, and releases.
-- **Incremental delivery:** Prefer small, focused, reviewable changes.
-- **Traceability:** Maintain relationships between product goals, requirements, implementation, and verification.
-- **Evidence over confidence:** Verify outputs through review, tests, and observable behavior.
-- **Explicit uncertainty:** Distinguish verified facts, assumptions, recommendations, and open questions.
-- **Progressive automation:** Introduce additional tooling and automation only when justified by project needs.
-
-## 5. AI Collaboration Guidelines
-
-Before executing a task:
-
-- Understand the objective and inspect relevant existing documentation.
-- Identify constraints, dependencies, and affected files.
-- Clarify ambiguity rather than inventing requirements.
-- Explain significant assumptions and proposed decisions.
-
-When executing a task:
-
-- Stay within the requested scope.
-- Avoid unnecessary modifications or unrelated refactoring.
-- Prefer existing project conventions and documented decisions.
-- Do not introduce dependencies, frameworks, agents, or tools without justification and approval.
-
-After executing a task:
-
-- Summarize what was accomplished.
-- Identify files created or modified.
-- Report validation performed and any checks not performed.
-- Highlight remaining questions, risks, or limitations.
-
-## 6. Change Management and Guardrails
-
-- Review existing changes before modifying files.
-- Never overwrite existing work without authorization.
-- Do not modify the legacy application repository.
+- The original blog application is a read-only reference. Never modify it.
+- Make project changes only in this repository and within the current task's approved scope.
+- Preserve the approved React client and five-backend-service architecture. Do not introduce product capabilities or architectural changes without explicit human approval and, where appropriate, a documented decision.
+- Do not add dependencies, frameworks, agents, tools, runtime pins, or configuration conventions without task scope and human approval.
 - Do not commit credentials, secrets, or sensitive environment configuration.
-- Require human review and approval
+- Do not commit, push, merge, close issues, change repository settings, or perform other external or consequential actions unless explicitly authorized.
 
-##
-Correct. AGENTS.md is project-level guidance for AI coding assistants, not a security enforcement mechanism.
+## 3. Discovering and Prioritizing Context
 
-It serves two purposes:
-1. Context: Explains what the project is, its objectives, architecture constraints, and engineering principles.
-2. Behavioral guidance: Tells AI assistants how they should work in this repository, including boundaries, review expectations, and what requires human approval.
+Before planning or editing:
 
-As we progress, we can distinguish three layers:
-- Instructions: What agents should do (AGENTS.md).
-- Guardrails: What agents are technically allowed to do.
-- Validation: How we verify their work (tests, reviews, CI).
+1. Read this file and any applicable instructions in affected directories.
+2. Read the current GitHub issue and its parent or linked issues when available. The issue defines the task scope and acceptance criteria; the parent Epic provides broader intent.
+3. Inspect the project documents relevant to the task, including their status. Treat accepted decisions as authoritative for product and architecture constraints. Draft, proposed, or historical documents provide context but do not silently override accepted decisions.
+4. Inspect the relevant source, tests, manifests, lockfiles, and current worktree state. Documentation describes intent; source and executed checks provide evidence of implementation.
 
-##
+Use the following documents as starting points and follow links relevant to the task:
 
-## Diference between Guidance x Enforcement
-Guidance only = a rule the agent is expected to follow.
+- Product intent: [`docs/product/product-context.md`](docs/product/product-context.md).
+- Requirements and acceptance criteria: [`docs/requirements/`](docs/requirements/).
+- Architecture and decisions: [`docs/architecture/architecture-overview.md`](docs/architecture/architecture-overview.md), [`docs/architecture/target-architecture.md`](docs/architecture/target-architecture.md), and [`docs/architecture/architecture-decision-records.md`](docs/architecture/architecture-decision-records.md).
+- Verified legacy technology baseline: [`docs/discovery/technology-stack.md`](docs/discovery/technology-stack.md).
+- Implementation conventions and status: [`docs/implementation/`](docs/implementation/).
+- Current project summary: [`README.md`](README.md). Verify status claims against current files and evidence; summaries can become stale.
 
+If issue details or relevant context are unavailable, say so and ask for the missing information when it affects scope or a decision. If an issue conflicts with an accepted project decision, stop and ask the human rather than silently choosing one. Do not infer approval from a draft, a plan, or an agent's prior recommendation.
 
+## 4. Task Workflow
 
-Enforcement = a restriction the agent cannot bypass through its normal permissions and tools.
+For each task:
 
-One way to remember it as you continue reading:
-- Context gives the agent understanding.
-- Instructions guide its behavior.
-- Guardrails constrain its actions.
-- Validation provides evidence that its work is correct.
-- Human oversight maintains accountability.
+1. **Understand:** Identify the objective, acceptance criteria, exclusions, dependencies, and affected files.
+2. **Inspect:** Review relevant documentation, implementation, tests, and existing changes. Preserve unrelated work; never overwrite it without authorization.
+3. **Plan:** State the bounded approach, expected files, validation, assumptions, and material decisions before implementation.
+4. **Get approval:** Obtain human approval before proceeding with material product, scope, architecture, dependency, runtime, configuration, permission, or repository-policy decisions. Stop and ask when requirements conflict or remain ambiguous enough to affect the result.
+5. **Implement:** Make the smallest change that satisfies the approved scope. Keep directly dependent call sites and documentation consistent. Do not expand the task into unrelated cleanup.
+6. **Validate:** Run the smallest relevant existing checks. Add focused tests for behavior introduced or fixed when appropriate. Do not claim a check passed unless it was run; explain checks that could not be run.
+7. **Report:** Summarize changed files, exact validation commands and outcomes, evidence, assumptions, deviations, and unresolved risks or questions.
+8. **Wait for human review and acceptance.** Do not describe work as accepted, merge it, or close its issue until the human does so or explicitly authorizes that action.
+
+## 5. Scope, Decisions, and Stop Conditions
+
+- Follow the current task and its acceptance criteria. Do not add features or change approved product behavior.
+- Preserve accepted architecture and technology decisions. Propose deviations with their rationale and trade-offs; wait for approval before implementing them.
+- Ask before adding or updating dependencies, changing runtime or configuration conventions, introducing tools, or changing repository-wide behavior.
+- Ask before destructive changes, broad file moves, or actions that affect external systems or repository settings.
+- If validation fails, report the failure and investigate within the approved scope. Do not hide failures with silent defaults or claim success without evidence.
+- If unexpected existing changes conflict with the task, stop before touching the conflicting files and ask the human.
+
+## 6. Evidence and Reporting
+
+Report observable evidence, not confidence alone:
+
+- List each changed file and connect the change to the task or acceptance criteria.
+- Record commands, working directories, exit outcomes, and relevant results.
+- Distinguish tests, builds, static inspection, and runtime smoke checks; they establish different things.
+- State what was not checked and why.
+- Identify assumptions, deviations, limitations, and unresolved decisions.
+- Do not treat documentation of a process as proof of technical enforcement or runtime behavior.
+
+## 7. Guidance, Enforcement, and Human Oversight
+
+This file is behavioral guidance for AI assistants, not a security boundary or technical enforcement mechanism. Technical restrictions depend on actual permissions, automation, and repository settings; verify those controls before claiming they prevent an action. Automated checks provide evidence for the behaviors they cover, not proof that all behavior is correct. Human oversight remains responsible for review, approvals, and acceptance.
