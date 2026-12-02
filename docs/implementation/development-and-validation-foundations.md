@@ -170,7 +170,7 @@ The following gaps describe the repository state when Task #12 was completed. Se
 | Entry-point path | Implemented for Posts; future apps TBD | Posts uses `src/index.js`; the other app directories remain uninitialized. | Reuse this path when other services are initialized, unless a task-approved decision differs. |
 | Lockfile policy | Posts has a committed lockfile; project-wide convention unresolved | Task #13 committed a `package-lock.json` for Posts. | Confirm whether other apps should commit npm lockfiles when they are initialized. |
 | CRA5 on Node 22 | Risk | Engine allows >=14; runtime issues possible with old transitive tooling. | Smoke-test client on selected Node when client is initialized. |
-| Lint/format/CI tooling | Posts baseline implemented by Task #57; other apps and CI remain uncovered | Posts uses Node's built-in test runner and pinned Biome; see Section 9. | Apply the same check names to each app as it is initialized; CI remains a separate task. |
+| Lint/format/CI tooling | Posts baseline implemented by Task #57; Story #58 adds GitHub Actions CI for Posts only. The other five applications remain uncovered. | Posts uses Node's built-in test runner, ESLint, and Prettier; see Section 9. CI coverage is limited to the commands that currently exist. | Add equivalent checks and CI coverage only as each application is initialized and its validation commands exist. |
 
 ## 8. Validation Performed (Task #12)
 
@@ -220,3 +220,33 @@ Commands were run from `posts/`, except `git diff --check`, which was run from t
 The long-running manual `npm start` and `npm run dev` shells reported `-1` after their service processes were deliberately stopped; startup output, process termination, and port clearance were separately verified. An initial scripted cleanup attempt was rejected before it launched a service; the smoke checks were then run with explicit process IDs. These were harness limitations, not application test failures.
 
 The same script names are the intended convention for other applications as they are initialized, but this Task #57 change configures and validates Posts only. It does not configure other applications, establish CI, or claim coverage for uninitialized services or client behavior.
+
+## 10. GitHub Actions CI (Story #58)
+
+The repository workflow at `.github/workflows/ci.yml` runs the existing Posts validation baseline in GitHub Actions.
+
+| Workflow property | Configuration |
+|---|---|
+| Workflow name | `CI` |
+| Triggers | Pull requests targeting `main`; pushes to `main` |
+| Job | `posts-validation` |
+| Runner | `ubuntu-latest` |
+| Runtime | Node.js `22.x` (latest available patch in the 22.x line at workflow execution) |
+| Dependency installation | `npm ci` from `posts/`, using `posts/package-lock.json` |
+| Permissions | `contents: read` |
+| Actions | `actions/checkout@v4` and `actions/setup-node@v4` |
+
+The job executes these commands in order from `posts/`:
+
+1. `npm ci`
+2. `npm test`
+3. `npm run lint`
+4. `npm run format:check`
+
+A failed command fails the job and is reported as an unsuccessful GitHub Actions check on the pull request. The workflow does not run `npm run format`, because that command modifies files; CI uses the read-only `format:check` command.
+
+**Coverage boundary:** CI currently validates Posts only. The Client, Comments, Event Bus, Moderation, and Query applications do not yet have initialized validation commands and are intentionally not included. No build check is configured because no applicable build script exists for the initialized Posts service.
+
+**Verification status:** The workflow configuration is committed on the Story #58 implementation branch. Successful execution on GitHub Actions, including a controlled failure-path check, remains pending until the branch is pushed and a pull request is opened. A workflow file or successful local validation alone is not evidence that GitHub Actions has executed successfully.
+
+CI is independent evidence for the configured checks; it does not replace human review or acceptance.
