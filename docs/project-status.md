@@ -7,13 +7,13 @@
 ## Current Project Position
 
 - **Current Epic:** EPIC-09 — Agentic Engineering Governance & Automation (#53), shown as Backlog on GitHub.
-- **Current Story:** Story #58 — Configure GitHub Actions CI — is being implemented on `epic-09-story-58-github-actions-ci`. Story #54 is Done; the lifecycle states of #55–#57 and #59 require reconciliation against current GitHub issue state.
+- **Current Story:** Story #58 — Configure GitHub Actions CI — is being implemented on `epic-09-story-58-github-actions-ci`. Story #57 is Done and closed as completed; the lifecycle states of #55–#56 and #59 require separate reconciliation.
 - **RPI phase:** Story #58 Research and Plan are complete; the human approved the implementation plan and implementation is in progress. Workflow execution and human acceptance remain pending.
-- **Latest issue closed as completed:** EPIC-09 Story #54, Strengthen repository-level agent instructions (GitHub shows Done, closed 2026-12-02). The human accepted with the documented independent-validation limitation. Its changes are in local commit `84920da`, which is not on `origin/main`; issue closure does not mean they are published.
+- **Latest issue closed as completed:** EPIC-09 Story #57, Establish automated testing, linting and formatting (GitHub shows closed as completed on 2026-12-02). The user confirmed its implementation was pushed to remote `main`; its Posts-only validation baseline is the prerequisite for Story #58.
 - **Other latest task confirmed accepted by the human:** EPIC-09 Story #55, Create reusable GitHub issue templates. The user confirmed review/acceptance on 2026-12-02; commit `95b8a44` is on `origin/main`. GitHub still shows #55 as Backlog, so its issue lifecycle has not been reconciled.
 - **Latest task worked on:** EPIC-09 Story #58. A dedicated branch was created from remote `main`; the initial CI workflow and its implementation documentation are committed on that branch. No PR has been opened yet.
-- **Current approved work:** Establish this persistent project-state index and fresh-session reconstruction guidance. The user approved tracking it separately from #54; no GitHub issue has been created.
-- **Story #57 publication:** The user confirmed that Story #57 was completed and pushed/merged to remote `main`. The remote `docs/project-status.md` had not been reconciled and still contained older unpublished/Backlog statements when Story #58 research began; this update corrects the #57 record based on the user's confirmation. The GitHub issue's lifecycle state has not been independently confirmed.
+- **Current approved work:** Implement Story #58's minimal Posts-only GitHub Actions workflow, using Node.js `22.x`, and document triggers, checks, coverage gaps, and verification. Deployment and branch protection remain out of scope.
+- **Story #57 publication and lifecycle:** The user confirmed that Story #57 was pushed to remote `main`; GitHub issue #57 was independently verified as closed with reason `completed` on 2026-12-02.
 - **Next eligible Story:** #58 is currently in progress after the user confirmed #57 completion. Story #59 depends on #58 and remains out of scope.
 - **Immediate next action:** Finish Story #58 implementation, validate the workflow on GitHub Actions through a pull request, record evidence, and obtain human review/acceptance. Do not configure branch protection as part of #58.
 
@@ -24,7 +24,7 @@
 | #54 — Strengthen repository-level agent instructions | Done | Baseline commit `a4111b0` is on `origin/main`; RPI/steering/recovery additions are in local commit `84920da`. `git show --check --oneline HEAD` passed. A controlled trailing-whitespace failure was corrected and `git diff --check` passed; independent fresh-agent behavior validation was unavailable. | Human accepted on 2026-12-02 with the independent-validation limitation; GitHub closed the issue as Done. The implementation commit is not published. |
 | #55 — Create reusable GitHub issue templates | Backlog | Issue templates exist under `.github/`; commit `95b8a44` is on `origin/main`. | Human confirmed in conversation on 2026-12-02; GitHub status remains Backlog. |
 | #56 — Create PR template and evidence requirements | Backlog | `.github/pull_request_template.md` exists in the repository. | Not verified; do not mark accepted. |
-| #57 — Establish testing, linting, and formatting | User-confirmed complete and pushed/merged to remote `main` (GitHub issue lifecycle not independently verified) | Posts-only validation baseline: Node built-in tests, ESLint, Prettier, and documented manual process checks. Seven tests passed; lint and format check passed in the remediation worktree. | User confirmed task completion on 2026-12-02; dependency audit findings and ESLint support warning were explicitly deferred for later follow-up. |
+| #57 — Establish testing, linting, and formatting | Done (closed as completed 2026-12-02) | Posts-only validation baseline is published on remote `main`: Node built-in tests, ESLint, Prettier, and documented manual process checks. Seven tests passed; lint and format check passed in the remediation worktree. | Human accepted; dependency audit findings and ESLint support warning were explicitly deferred for later follow-up. |
 | #58 — Configure GitHub Actions CI | In progress (implementation branch) | `.github/workflows/ci.yml` added; documentation updated. GitHub Actions execution and PR verification pending. | Plan approved; final acceptance pending. |
 | #59 — Configure branch protection and merge policies | Backlog | Repository policy not verified; depends on #58. | Not applicable. |
 | #13 — Initialize Posts service | Done | GitHub issue is closed as completed; implementation report is [ticket-13-completion-report.md](./implementation/ticket-13-completion-report.md). | Conflicting: GitHub shows Done, but the report says human review is still required. |
@@ -44,9 +44,9 @@ Tests cover only existing `PORT` parsing and validation. Posts has no post behav
 
 ## Current Work, Decisions, and Blockers
 
-- **Approved scope:** Documentation-only project-state index and agent resumption instructions; no application, dependency, GitHub issue, or repository-setting changes.
+- **Approved scope:** Story #58 adds a minimal Posts-only GitHub Actions workflow and documents triggers, checks, Node.js 22.x runtime, coverage gaps, and verification. No deployment, application behavior, branch protection, or repository-setting changes.
 - **Decision:** Track this persistent-state capability separately from #54, subject to creating/approving a dedicated Story. This recommendation was approved by the human on 2026-12-02; no issue has been created.
-- **Pending:** Verify Story #58's GitHub Actions run on a pull request, including a controlled failure-path check; obtain human review/acceptance; reconcile GitHub issue lifecycle states for #55–#57; resolve #13's completion/acceptance discrepancy.
+- **Pending:** Verify Story #58's GitHub Actions run on a pull request, including the failure behavior where feasible; obtain human review/acceptance; reconcile GitHub issue lifecycle states for #55–#56; resolve #13's historical completion/acceptance discrepancy.
 - **Fresh-context validation (2026-12-02):** A new Copilot session reconstructed #13 as the latest GitHub-closed task, #57 as latest work (local/unpublished), and the missing next eligible Story; it identified the #13 report/closure conflict and the working-tree/issue-tracking caveats. Local Ollama `qwen2.5-coder:7b` reconstructed #13 and #57 and flagged the Backlog/implementation discrepancy, but omitted the current documentation task's Implement phase. The Ollama CLI had no filesystem, Git, or GitHub tools, so it only interpreted supplied evidence. Copilot had workspace/Git access and GitHub issue lookup tools; repository settings and CI were not independently verified.
 
 ## Upcoming EPIC-09 Work
@@ -57,7 +57,7 @@ Follow the GitHub Epic roadmap and actual dependencies; this is not an approval 
 |---|---|
 | #54 | Done on GitHub; implementation commit remains local/unpublished. |
 | #55–#56 | Implementation/acceptance and GitHub issue lifecycle states still require reconciliation. |
-| #57 | User-confirmed complete and pushed/merged to `main`; issue lifecycle state not independently verified. |
+| #57 | Done; issue closed as completed and Posts validation baseline published on `main`. |
 | #58 — GitHub Actions CI | In progress; depends on #57, which the user has confirmed complete. |
 | #59 — Branch protection and merge policies | Backlog; depends on #58 and requires explicit approval before repository settings change. |
 
