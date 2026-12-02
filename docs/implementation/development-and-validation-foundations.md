@@ -252,4 +252,4 @@ The job is Posts-only because Posts is currently the only application with a com
 
 ### Verification status
 
-The workflow definition is committed in the Story #58 branch. Local Posts validation remains covered by the Task #57 verification record above. Actual GitHub Actions execution on the Story #58 pull request is pending and must be recorded after the PR is opened; no successful CI run is claimed here.
+The workflow was executed on pull request [#60](https://github.com/l3ernardo/agenic-blog/pull/60). GitHub Actions run [#46988818236](https://github.com/l3ernardo/agenic-blog/actions/runs/46988818236) completed successfully. The `Posts validation` job passed dependency installation (`npm ci`), tests (`npm test`), lint (`npm run lint`), and formatting (`npm run format:check`). A controlled failure-path test was not performed; the observed run verifies the successful path only.
