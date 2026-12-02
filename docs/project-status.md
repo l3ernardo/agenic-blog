@@ -7,21 +7,21 @@
 ## Current Project Position
 
 - **Current Epic:** EPIC-09 — Agentic Engineering Governance & Automation (#53), shown as Backlog on GitHub.
-- **Current Story:** No EPIC-09 Story is shown In Progress. Stories #54–#59 currently show Backlog on GitHub.
+- **Current Story:** No EPIC-09 Story is shown In Progress. Story #54 is Done; Stories #55–#59 show Backlog on GitHub.
 - **RPI phase:** The approved documentation task for persistent project-state reconstruction is in Implement. No RPI phase is recorded for the EPIC-09 Stories themselves.
-- **Latest issue closed as completed:** EPIC-02 Story #13, Initialize Posts service (GitHub shows Done, closed 2026-11-30). Its completion report still says human review is required before completion/closure, so the recorded lifecycle state and acceptance evidence conflict; reconcile before treating acceptance as verified.
-- **Latest task confirmed accepted by the human:** EPIC-09 Story #55, Create reusable GitHub issue templates. The user confirmed review/acceptance on 2026-12-02; commit `95b8a44` is on `origin/main`. GitHub still shows #55 as Backlog, so its issue lifecycle has not been reconciled.
-- **Latest task worked on:** EPIC-09 Story #57, local Posts validation baseline. Commits `6751ae4` and `7fa7268` are on local `main` and are not on `origin/main`; #57 remains Backlog on GitHub. Human review/acceptance and an authorized publication path remain outstanding.
+- **Latest issue closed as completed:** EPIC-09 Story #54, Strengthen repository-level agent instructions (GitHub shows Done, closed 2026-12-02). The human accepted with the documented independent-validation limitation. Its changes are in local commit `84920da`, which is not on `origin/main`; issue closure does not mean they are published.
+- **Other latest task confirmed accepted by the human:** EPIC-09 Story #55, Create reusable GitHub issue templates. The user confirmed review/acceptance on 2026-12-02; commit `95b8a44` is on `origin/main`. GitHub still shows #55 as Backlog, so its issue lifecycle has not been reconciled.
+- **Latest task worked on:** EPIC-09 Story #54. Local `main` is three commits ahead of `origin/main`; commit `84920da` includes the `AGENTS.md` changes plus README and project-status updates. It is not published. No GitHub issue or repository settings were changed.
 - **Current approved work:** Establish this persistent project-state index and fresh-session reconstruction guidance. The user approved tracking it separately from #54; no GitHub issue has been created.
-- **Local worktree:** This task's `AGENTS.md` edit and new status file are uncommitted; `docs/project-status.md` is untracked. `README.md` also has a pre-existing local link update. Local `main` remains two commits ahead of `origin/main`.
-- **Next eligible Story:** Not yet reliably determinable. EPIC-09 issues #54–#59 are Backlog, while implementation evidence exists for #54–#56 and local work exists for #57. Reconcile human review/acceptance and issue status before treating those Stories as complete or moving to a dependent Story. #58 depends on #57; #59 depends on #58.
+- **Local worktree:** `docs/project-status.md` has a local update recording #54's Done state. Local `main` is three commits ahead of `origin/main`; the local commits include unpublished #57 work and commit `84920da`.
+- **Next eligible Story:** Not yet reliably determinable. #55 is human-accepted but remains Backlog on GitHub; #56's template exists, but sample-use review and acceptance are unverified; #57 remains local and unaccepted. #58 depends on #57; #59 depends on #58.
 - **Immediate next action:** Review the existing #54–#56 implementation evidence and decide how to reconcile their Backlog issue states; decide how to publish/review #57. No push, issue update, or repository-setting change is authorized by this status record.
 
 ## Work and Evidence
 
 | Work item | GitHub status | Implementation/evidence | Human acceptance |
 |---|---|---|---|
-| #54 — Strengthen repository-level agent instructions | Backlog | `AGENTS.md` changes are committed in `a4111b0`, which is on `origin/main`. | Not verified; do not mark accepted. |
+| #54 — Strengthen repository-level agent instructions | Done | Baseline commit `a4111b0` is on `origin/main`; RPI/steering/recovery additions are in local commit `84920da`. `git show --check --oneline HEAD` passed. A controlled trailing-whitespace failure was corrected and `git diff --check` passed; independent fresh-agent behavior validation was unavailable. | Human accepted on 2026-12-02 with the independent-validation limitation; GitHub closed the issue as Done. The implementation commit is not published. |
 | #55 — Create reusable GitHub issue templates | Backlog | Issue templates exist under `.github/`; commit `95b8a44` is on `origin/main`. | Human confirmed in conversation on 2026-12-02; GitHub status remains Backlog. |
 | #56 — Create PR template and evidence requirements | Backlog | `.github/pull_request_template.md` exists in the repository. | Not verified; do not mark accepted. |
 | #57 — Establish testing, linting, and formatting | Backlog | Local commits `6751ae4` and `7fa7268`; Posts-only baseline. Not published. | Pending. |
@@ -46,7 +46,7 @@ Tests cover only existing `PORT` parsing and validation. Posts has no post behav
 
 - **Approved scope:** Documentation-only project-state index and agent resumption instructions; no application, dependency, GitHub issue, or repository-setting changes.
 - **Decision:** Track this persistent-state capability separately from #54, subject to creating/approving a dedicated Story. This recommendation was approved by the human on 2026-12-02; no issue has been created.
-- **Pending:** Review of this documentation change; dedicated Story tracking; reconciliation of GitHub Backlog states for #54–#57 with their implementation evidence; resolution of #13's completion/acceptance discrepancy; an authorized publication/review path for #57.
+- **Pending:** Review of this project-status document; dedicated Story tracking; reconcile lifecycle status for #55; sample-use review and human acceptance for #56; publication/review path and acceptance for #57; resolution of #13's completion/acceptance discrepancy.
 - **Fresh-context validation (2026-12-02):** A new Copilot session reconstructed #13 as the latest GitHub-closed task, #57 as latest work (local/unpublished), and the missing next eligible Story; it identified the #13 report/closure conflict and the working-tree/issue-tracking caveats. Local Ollama `qwen2.5-coder:7b` reconstructed #13 and #57 and flagged the Backlog/implementation discrepancy, but omitted the current documentation task's Implement phase. The Ollama CLI had no filesystem, Git, or GitHub tools, so it only interpreted supplied evidence. Copilot had workspace/Git access and GitHub issue lookup tools; repository settings and CI were not independently verified.
 
 ## Upcoming EPIC-09 Work
@@ -55,7 +55,8 @@ Follow the GitHub Epic roadmap and actual dependencies; this is not an approval 
 
 | Story | Status and dependency |
 |---|---|
-| #54–#57 | Backlog on GitHub; reconcile implementation, review, and acceptance evidence before marking complete. |
+| #54 | Done on GitHub; implementation commit remains local/unpublished. |
+| #55–#57 | Backlog on GitHub; reconcile implementation, review, and acceptance evidence before marking complete. |
 | #58 — GitHub Actions CI | Backlog; depends on the approved and accepted #57 validation baseline. |
 | #59 — Branch protection and merge policies | Backlog; depends on #58 and requires explicit approval before repository settings change. |
 
