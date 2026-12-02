@@ -240,7 +240,7 @@ The workflow is defined in `.github/workflows/ci.yml`.
 | Install | `npm ci` from `posts/`, using the committed lockfile. |
 | Automated checks | `npm test`, `npm run lint`, and `npm run format:check`, executed in sequence. |
 
-The job is Posts-only because Posts is currently the only application with a committed lockfile and configured test, lint, and formatting scripts. A failing command fails the job and produces an unsuccessful GitHub Actions check.
+The job is Posts-only because Posts is currently the only application with a committed lockfile and configured test, lint, and formatting scripts. It runs `npm ci`, `npm test`, `npm run lint`, and `npm run format:check` in sequence from `posts/`. It deliberately does not run `npm run format`, because that command modifies files. A failing command fails the job and produces an unsuccessful GitHub Actions check.
 
 ### Coverage and governance boundaries
 
@@ -253,34 +253,3 @@ The job is Posts-only because Posts is currently the only application with a com
 ### Verification status
 
 The workflow definition is committed in the Story #58 branch. Local Posts validation remains covered by the Task #57 verification record above. Actual GitHub Actions execution on the Story #58 pull request is pending and must be recorded after the PR is opened; no successful CI run is claimed here.
-
-
-## 10. GitHub Actions CI (Story #58)
-
-The repository workflow at `.github/workflows/ci.yml` runs the existing Posts validation baseline in GitHub Actions.
-
-| Workflow property | Configuration |
-|---|---|
-| Workflow name | `CI` |
-| Triggers | Pull requests targeting `main`; pushes to `main` |
-| Job | `posts-validation` |
-| Runner | `ubuntu-latest` |
-| Runtime | Node.js `22.x` (latest available patch in the 22.x line at workflow execution) |
-| Dependency installation | `npm ci` from `posts/`, using `posts/package-lock.json` |
-| Permissions | `contents: read` |
-| Actions | `actions/checkout@v4` and `actions/setup-node@v4` |
-
-The job executes these commands in order from `posts/`:
-
-1. `npm ci`
-2. `npm test`
-3. `npm run lint`
-4. `npm run format:check`
-
-A failed command fails the job and is reported as an unsuccessful GitHub Actions check on the pull request. The workflow does not run `npm run format`, because that command modifies files; CI uses the read-only `format:check` command.
-
-**Coverage boundary:** CI currently validates Posts only. The Client, Comments, Event Bus, Moderation, and Query applications do not yet have initialized validation commands and are intentionally not included. No build check is configured because no applicable build script exists for the initialized Posts service.
-
-**Verification status:** The workflow configuration is committed on the Story #58 implementation branch. Successful execution on GitHub Actions, including a controlled failure-path check, remains pending until the branch is pushed and a pull request is opened. A workflow file or successful local validation alone is not evidence that GitHub Actions has executed successfully.
-
-CI is independent evidence for the configured checks; it does not replace human review or acceptance.
