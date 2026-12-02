@@ -7,15 +7,19 @@
     "start": "node src/index.js",
     "dev": "nodemon src/index.js",
     "test": "node --test",
-    "lint": "biome lint src test",
-    "format": "biome format --write src test",
-    "format:check": "biome format src test"
+    "lint": "eslint src test eslint.config.js",
+    "format": "prettier --write src test eslint.config.js .prettierrc.json",
+    "format:check": "prettier --check src test eslint.config.js .prettierrc.json"
   },
   "dependencies": {
     "express": "^4.19.2"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.9",
-    "nodemon": "^3.1.4"
+    "@eslint/js": "9.39.5",
+    "eslint": "9.39.5",
+    "eslint-config-prettier": "10.1.9",
+    "globals": "16.5.0",
+    "nodemon": "^3.1.4",
+    "prettier": "3.10.1"
   }
 }
