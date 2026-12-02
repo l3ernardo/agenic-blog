@@ -27,9 +27,7 @@ Local development conventions (ports, service connectivity, environment variable
 
 ### Posts validation commands
 
-From `posts/`, run `npm test`, `npm run lint`, `npm run format`, and
-`npm run format:check`. These checks cover the current Posts foundation only;
-they do not validate post business behavior or the other application components.
+From `posts/`, run `npm test`, `npm run lint`, and `npm run format:check` to validate the current Posts foundation. Use `npm run format` separately when you intentionally want Prettier to modify files. GitHub Actions runs the same read-only checks for pull requests targeting `main` and pushes to `main`; see [Development and Validation Foundations](docs/implementation/development-and-validation-foundations.md) for CI scope and coverage gaps. These checks do not validate post business behavior or the other application components.
 
 ## Key Documentation
 

@@ -170,7 +170,7 @@ The following gaps describe the repository state when Task #12 was completed. Se
 | Entry-point path | Implemented for Posts; future apps TBD | Posts uses `src/index.js`; the other app directories remain uninitialized. | Reuse this path when other services are initialized, unless a task-approved decision differs. |
 | Lockfile policy | Posts has a committed lockfile; project-wide convention unresolved | Task #13 committed a `package-lock.json` for Posts. | Confirm whether other apps should commit npm lockfiles when they are initialized. |
 | CRA5 on Node 22 | Risk | Engine allows >=14; runtime issues possible with old transitive tooling. | Smoke-test client on selected Node when client is initialized. |
-| Lint/format/CI tooling | Posts baseline implemented by Task #57; other apps and CI remain uncovered | Posts uses Node's built-in test runner and pinned Biome; see Section 9. | Apply the same check names to each app as it is initialized; CI remains a separate task. |
+| Lint/format/CI tooling | Posts baseline implemented by Task #57; Story #58 adds GitHub Actions CI for Posts only. The other five applications remain uncovered. | Posts uses Node's built-in test runner, ESLint, and Prettier; see Section 9. CI coverage is limited to the commands that currently exist. | Add equivalent checks and CI coverage only as each application is initialized and its validation commands exist. |
 
 ## 8. Validation Performed (Task #12)
 
@@ -189,7 +189,8 @@ This is the current validation baseline for the Posts service only. The other fi
 
 | Area | Current baseline |
 |---|---|
-| Observed runtime | Node.js `v22.12.0`, npm `10.9.0` on the implementation machine. These are observations only; no runtime pin was added. The Node.js `22.23.5` / npm `10.9.9` proposal in Section 3 remains unapproved. |
+| Observed local runtime | Node.js `v22.12.0`, npm `10.9.0` on the Story #57 implementation machine. These are observations only; no application runtime pin was added. |
+| CI runtime | GitHub Actions uses Node.js `22.x` through `actions/setup-node@v7`; the latest compatible Node 22 patch is selected when the workflow runs. npm is the version bundled with that Node release. |
 | Test runner | Node.js built-in `node:test` and `node:assert/strict`; no test dependency added. |
 | Test scope | Parser unit tests plus process-level tests of the existing Posts listener: default port `4000`, a valid custom port, invalid `PORT`, and out-of-range `PORT`. No post routes or business behavior exist, so none is claimed or tested. |
 | Lint and format | ESLint `9.39.5`, `@eslint/js` `9.39.5`, `eslint-config-prettier` `10.1.9`, `globals` `16.5.0`, and Prettier `3.10.1`. Prettier preserves the existing single-quote style and uses automatic line-ending detection. |
@@ -220,3 +221,35 @@ Commands were run from `posts/`, except `git diff --check`, which was run from t
 The long-running manual `npm start` and `npm run dev` shells reported `-1` after their service processes were deliberately stopped; startup output, process termination, and port clearance were separately verified. An initial scripted cleanup attempt was rejected before it launched a service; the smoke checks were then run with explicit process IDs. These were harness limitations, not application test failures.
 
 The same script names are the intended convention for other applications as they are initialized, but this Task #57 change configures and validates Posts only. It does not configure other applications, establish CI, or claim coverage for uninitialized services or client behavior.
+
+## 10. Task #58 GitHub Actions CI
+
+### Workflow behavior
+
+The workflow is defined in `.github/workflows/ci.yml`.
+
+| Setting | Configuration |
+|---|---|
+| Pull request trigger | Runs when a pull request targets `main`; pushes to the PR branch update the same PR and trigger another run. |
+| Main branch trigger | Runs when commits are pushed to `main`, including commits introduced by a merged PR. |
+| Runner | GitHub-hosted `ubuntu-latest`. |
+| Permissions | `contents: read` only. |
+| Checkout | `actions/checkout@v7`. |
+| Node.js setup | `actions/setup-node@v7`, `node-version: '22.x'`. |
+| Dependency cache | npm cache keyed using `posts/package-lock.json`. |
+| Install | `npm ci` from `posts/`, using the committed lockfile. |
+| Automated checks | `npm test`, `npm run lint`, and `npm run format:check`, executed in sequence. |
+
+The job is Posts-only because Posts is currently the only application with a committed lockfile and configured test, lint, and formatting scripts. It runs `npm ci`, `npm test`, `npm run lint`, and `npm run format:check` in sequence from `posts/`. It deliberately does not run `npm run format`, because that command modifies files. A failing command fails the job and produces an unsuccessful GitHub Actions check.
+
+### Coverage and governance boundaries
+
+- The workflow does not claim coverage for the client, Comments, Event Bus, Moderation, or Query; those components do not yet have applicable validation scripts and lockfiles.
+- No build check is configured because no backend build step exists for the current Posts service.
+- The workflow does not deploy, publish releases, provision infrastructure, access production credentials, or change branch protection.
+- CI results are validation evidence, not human review or acceptance. Story #59 separately addresses branch protection and merge policy.
+- The workflow uses major-version action tags (`v7`); the Node.js application runtime remains unpinned in repository manifests.
+
+### Verification status
+
+The workflow was executed on pull request [#60](https://github.com/l3ernardo/agenic-blog/pull/60). The initial run [passed](https://github.com/l3ernardo/agenic-blog/actions/runs/46988818236) on an earlier PR revision: dependency installation, all seven tests, lint, and formatting check succeeded. A controlled temporary test failure then produced an unsuccessful run as expected: `npm test` failed and the subsequent lint/format steps were skipped ([failure-path run](https://github.com/l3ernardo/agenic-blog/actions/runs/46988874690)). During cleanup, an intermediate run detected a missing final newline in the restored test file; the newline was restored. The temporary failing test is absent from the final branch state. The restored-code run [#46989027989](https://github.com/l3ernardo/agenic-blog/actions/runs/46989027989) passed all checks. The run on the reviewed PR head `f09b7b17ff5b0b56c8be9aede7d8a3b74faf0257` also [passed](https://github.com/l3ernardo/agenic-blog/actions/runs/46989125037): dependency installation, all seven tests, lint, and formatting check succeeded. This verifies the successful path on the reviewed revision and the expected failure reporting; human review and acceptance remain pending.
