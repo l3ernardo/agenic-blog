@@ -189,7 +189,8 @@ This is the current validation baseline for the Posts service only. The other fi
 
 | Area | Current baseline |
 |---|---|
-| Observed runtime | Node.js `v22.12.0`, npm `10.9.0` on the implementation machine. These are observations only; no runtime pin was added. The Node.js `22.23.5` / npm `10.9.9` proposal in Section 3 remains unapproved. |
+| Observed local runtime | Node.js `v22.12.0`, npm `10.9.0` on the Story #57 implementation machine. These are observations only; no application runtime pin was added. |
+| CI runtime | GitHub Actions uses Node.js `22.x` through `actions/setup-node@v7`; the latest compatible Node 22 patch is selected when the workflow runs. npm is the version bundled with that Node release. |
 | Test runner | Node.js built-in `node:test` and `node:assert/strict`; no test dependency added. |
 | Test scope | Parser unit tests plus process-level tests of the existing Posts listener: default port `4000`, a valid custom port, invalid `PORT`, and out-of-range `PORT`. No post routes or business behavior exist, so none is claimed or tested. |
 | Lint and format | ESLint `9.39.5`, `@eslint/js` `9.39.5`, `eslint-config-prettier` `10.1.9`, `globals` `16.5.0`, and Prettier `3.10.1`. Prettier preserves the existing single-quote style and uses automatic line-ending detection. |
@@ -220,6 +221,39 @@ Commands were run from `posts/`, except `git diff --check`, which was run from t
 The long-running manual `npm start` and `npm run dev` shells reported `-1` after their service processes were deliberately stopped; startup output, process termination, and port clearance were separately verified. An initial scripted cleanup attempt was rejected before it launched a service; the smoke checks were then run with explicit process IDs. These were harness limitations, not application test failures.
 
 The same script names are the intended convention for other applications as they are initialized, but this Task #57 change configures and validates Posts only. It does not configure other applications, establish CI, or claim coverage for uninitialized services or client behavior.
+
+## 10. Task #58 GitHub Actions CI
+
+### Workflow behavior
+
+The workflow is defined in `.github/workflows/ci.yml`.
+
+| Setting | Configuration |
+|---|---|
+| Pull request trigger | Runs when a pull request targets `main`; pushes to the PR branch update the same PR and trigger another run. |
+| Main branch trigger | Runs when commits are pushed to `main`, including commits introduced by a merged PR. |
+| Runner | GitHub-hosted `ubuntu-latest`. |
+| Permissions | `contents: read` only. |
+| Checkout | `actions/checkout@v7`. |
+| Node.js setup | `actions/setup-node@v7`, `node-version: '22.x'`. |
+| Dependency cache | npm cache keyed using `posts/package-lock.json`. |
+| Install | `npm ci` from `posts/`, using the committed lockfile. |
+| Automated checks | `npm test`, `npm run lint`, and `npm run format:check`, executed in sequence. |
+
+The job is Posts-only because Posts is currently the only application with a committed lockfile and configured test, lint, and formatting scripts. A failing command fails the job and produces an unsuccessful GitHub Actions check.
+
+### Coverage and governance boundaries
+
+- The workflow does not claim coverage for the client, Comments, Event Bus, Moderation, or Query; those components do not yet have applicable validation scripts and lockfiles.
+- No build check is configured because no backend build step exists for the current Posts service.
+- The workflow does not deploy, publish releases, provision infrastructure, access production credentials, or change branch protection.
+- CI results are validation evidence, not human review or acceptance. Story #59 separately addresses branch protection and merge policy.
+- The workflow uses major-version action tags (`v7`); the Node.js application runtime remains unpinned in repository manifests.
+
+### Verification status
+
+The workflow definition is committed in the Story #58 branch. Local Posts validation remains covered by the Task #57 verification record above. Actual GitHub Actions execution on the Story #58 pull request is pending and must be recorded after the PR is opened; no successful CI run is claimed here.
+
 
 ## 10. GitHub Actions CI (Story #58)
 
