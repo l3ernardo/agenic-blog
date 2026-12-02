@@ -27,7 +27,9 @@ Local development conventions (ports, service connectivity, environment variable
 
 ### Posts validation commands
 
-From `posts/`, run `npm test`, `npm run lint`, and `npm run format:check`. These checks cover the current Posts foundation only; they do not validate post business behavior or the other application components.
+From `posts/`, run `npm test`, `npm run lint`, `npm run format`, and
+`npm run format:check`. These checks cover the current Posts foundation only;
+they do not validate post business behavior or the other application components.
 
 ## Key Documentation
 

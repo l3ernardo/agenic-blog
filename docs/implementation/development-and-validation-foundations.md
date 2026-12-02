@@ -191,23 +191,32 @@ This is the current validation baseline for the Posts service only. The other fi
 |---|---|
 | Observed runtime | Node.js `v22.12.0`, npm `10.9.0` on the implementation machine. These are observations only; no runtime pin was added. The Node.js `22.23.5` / npm `10.9.9` proposal in Section 3 remains unapproved. |
 | Test runner | Node.js built-in `node:test` and `node:assert/strict`; no test dependency added. |
-| Test scope | Tests cover the existing `PORT` parsing/validation only: default port `4000`, valid TCP port bounds, and invalid values. No post routes or business behavior exist, so none is claimed or tested. |
-| Lint and format | Biome `2.6.9`, pinned exactly as a Posts development dependency. Lint and formatting use the recommended Biome rules, existing two-space/single-quote JavaScript style, and platform-native line endings. |
+| Test scope | Parser unit tests plus process-level tests of the existing Posts listener: default port `4000`, a valid custom port, invalid `PORT`, and out-of-range `PORT`. No post routes or business behavior exist, so none is claimed or tested. |
+| Lint and format | ESLint `9.39.5`, `@eslint/js` `9.39.5`, `eslint-config-prettier` `10.1.9`, `globals` `16.5.0`, and Prettier `3.10.1`. Prettier preserves the existing single-quote style and uses automatic line-ending detection. |
 | npm scripts | `npm test`, `npm run lint`, `npm run format`, and `npm run format:check`; existing `npm start` and `npm run dev` remain unchanged. |
-| Dependency audit limitation | `npm audit` reported two moderate findings in the existing Nodemon/minimatch dependency chain, including GHSA-g3hv-75wg-m249. This task did not update those dependencies; track that remediation separately. |
+| Dependency audit limitation | The existing Nodemon/minimatch dependency chain has two moderate findings, including GHSA-g3hv-75wg-m249, previously reported by `npm audit` and again summarized during `npm ci`. This task did not update those dependencies; track that remediation separately. |
+
+The approved ESLint `9.39.5` version runs on the observed Node.js `v22.12.0`, but npm warns that this ESLint release is no longer supported. The approved version was retained; changing it requires human approval.
 
 ### Task #57 verification record
 
-Commands were run from `posts/`.
+Commands were run from `posts/`, except `git diff --check`, which was run from the repository root.
 
 | Command | Result |
 |---|---|
-| `npm test` | Passed: 3 tests, 0 failures. |
-| `npm run lint` | Passed: Biome checked 3 files with no diagnostics. |
-| `npm run format:check` | Passed: Biome checked 3 files; no formatting changes needed. |
-| `node --check src/index.js`, `node --check src/port.js`, `node --check test/port.test.js` | Passed: all files parsed successfully. |
-| `node src/index.js` with `PORT` unset | Passed: service reported listening on port `4000`; the smoke-test process was stopped afterward. |
-| `$env:PORT='invalid'; node src/index.js` | Rejected as expected: exit code 1 and the existing invalid-port message. |
-| `npm audit` | Reported 2 moderate findings in the pre-existing Nodemon/minimatch dependency chain; no remediation performed in this task. |
+| `node --version`; `npm --version` | Passed: Node.js `v22.12.0`; npm `10.9.0`. No runtime pin was added. |
+| `npm ci` | Passed in the isolated Story #57 worktree: 193 packages added, 194 audited. npm warned that ESLint `9.39.5` is no longer supported and reported 2 moderate vulnerabilities; no audit fix was run. |
+| `npm ls --depth=0` | Passed: installed versions match the approved ESLint/Prettier dependencies; Express `4.22.3` and Nodemon `3.1.14` remain installed. |
+| `npm test` | Passed: 7 tests, 0 failures, including the 3 parser tests and 4 process-level tests. |
+| `npm run lint` | Passed: ESLint checked `src`, `test`, and `eslint.config.js` with no diagnostics. |
+| `npm run format` | Passed: Prettier formatted the new process test; other selected files were unchanged. |
+| `npm run format:check` | Passed: all selected source, test, and configuration files match Prettier. |
+| `npm start` with `PORT` unset | Manual smoke passed: service listened on port `4000`; the service process was stopped by its specific PID and the port was verified clear. |
+| `$env:PORT='4101'; npm start` | Manual smoke passed: service listened on port `4101`; the service process was stopped by its specific PID and the port was verified clear. |
+| `$env:PORT='invalid'; npm start`; `$env:PORT='65536'; npm start` | Manual smoke passed: both exited `1` and printed the expected invalid-port message. |
+| `$env:PORT='4102'; npm run dev` | Manual smoke passed: Nodemon started the service on port `4102`; Nodemon and its service child exited after stopping the specific supervisor PID, and the port was verified clear. |
+| `git diff --check` | Passed from the repository root. |
 
-The same script names are the intended convention for other applications as they are initialized, but this Task #57 change configures and validates Posts only. It does not establish CI or claim coverage for uninitialized services or client behavior.
+The long-running manual `npm start` and `npm run dev` shells reported `-1` after their service processes were deliberately stopped; startup output, process termination, and port clearance were separately verified. An initial scripted cleanup attempt was rejected before it launched a service; the smoke checks were then run with explicit process IDs. These were harness limitations, not application test failures.
+
+The same script names are the intended convention for other applications as they are initialized, but this Task #57 change configures and validates Posts only. It does not configure other applications, establish CI, or claim coverage for uninitialized services or client behavior.
