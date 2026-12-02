@@ -8,14 +8,14 @@
 
 - **Current Epic:** EPIC-09 — Agentic Engineering Governance & Automation (#53), shown as Backlog on GitHub.
 - **Current Story:** Story #58 — Configure GitHub Actions CI — is being implemented on `epic-09-story-58-github-actions-ci`. Story #57 is Done and closed as completed; the lifecycle states of #55–#56 and #59 require separate reconciliation.
-- **RPI phase:** Story #58 Research and Plan are complete; the human approved the implementation plan and implementation is in progress. Workflow execution and human acceptance remain pending.
+- **RPI phase:** Story #58 Research, Plan, Implementation, and CI verification are complete. PR #60 is open and awaiting human review/acceptance.
 - **Latest issue closed as completed:** EPIC-09 Story #57, Establish automated testing, linting and formatting (GitHub shows closed as completed on 2026-12-02). The user confirmed its implementation was pushed to remote `main`; its Posts-only validation baseline is the prerequisite for Story #58.
 - **Other latest task confirmed accepted by the human:** EPIC-09 Story #55, Create reusable GitHub issue templates. The user confirmed review/acceptance on 2026-12-02; commit `95b8a44` is on `origin/main`. GitHub still shows #55 as Backlog, so its issue lifecycle has not been reconciled.
-- **Latest task worked on:** EPIC-09 Story #58. The CI workflow and documentation are committed on `epic-09-story-58-github-actions-ci`; pull request [#60](https://github.com/l3ernardo/agenic-blog/pull/60) is open against `main`. GitHub Actions run [#46988818236](https://github.com/l3ernardo/agenic-blog/actions/runs/46988818236) passed; human review and acceptance remain pending.
+- **Latest task worked on:** EPIC-09 Story #58. The CI workflow and documentation are committed on `epic-09-story-58-github-actions-ci`; pull request [#60](https://github.com/l3ernardo/agenic-blog/pull/60) is open against `main`. The final branch-head run [#46989027989](https://github.com/l3ernardo/agenic-blog/actions/runs/46989027989) passed; controlled failure reporting was also verified. Human review and acceptance remain pending.
 - **Current approved work:** Implement Story #58's minimal Posts-only GitHub Actions workflow, using Node.js `22.x`, and document triggers, checks, coverage gaps, and verification. Deployment and branch protection remain out of scope.
 - **Story #57 publication and lifecycle:** The user confirmed that Story #57 was pushed to remote `main`; GitHub issue #57 was independently verified as closed with reason `completed` on 2026-12-02.
 - **Next eligible Story:** #58 is currently in progress after the user confirmed #57 completion. Story #59 depends on #58 and remains out of scope.
-- **Immediate next action:** Review the Story #58 diff and CI evidence on PR #60, then record human acceptance or requested changes. Do not merge or configure branch protection as part of #58.
+- **Immediate next action:** Human review of PR #60 and its final CI evidence, then record acceptance or requested changes. Do not merge or configure branch protection as part of #58.
 
 ## Work and Evidence
 
@@ -25,7 +25,7 @@
 | #55 — Create reusable GitHub issue templates | Backlog | Issue templates exist under `.github/`; commit `95b8a44` is on `origin/main`. | Human confirmed in conversation on 2026-12-02; GitHub status remains Backlog. |
 | #56 — Create PR template and evidence requirements | Backlog | `.github/pull_request_template.md` exists in the repository. | Not verified; do not mark accepted. |
 | #57 — Establish testing, linting, and formatting | Done (closed as completed 2026-12-02) | Posts-only validation baseline is published on remote `main`: Node built-in tests, ESLint, Prettier, and documented manual process checks. Seven tests passed; lint and format check passed in the remediation worktree. | Human accepted; dependency audit findings and ESLint support warning were explicitly deferred for later follow-up. |
-| #58 — Configure GitHub Actions CI | In progress (PR #60 open) | GitHub Actions run #46988818236 passed on the PR: install, tests, lint, and format check all succeeded. | Plan approved; human review and final acceptance pending. |
+| #58 — Configure GitHub Actions CI | Implemented and CI-verified (PR #60 open) | Final branch-head run [#46989027989](https://github.com/l3ernardo/agenic-blog/actions/runs/46989027989) passed install, tests, lint, and format check. Controlled failure-path run [#46988874690](https://github.com/l3ernardo/agenic-blog/actions/runs/46988874690) confirmed a failing test fails the job and skips later checks. | Plan approved; human review and final acceptance pending. |
 | #59 — Configure branch protection and merge policies | Backlog | Repository policy not verified; depends on #58. | Not applicable. |
 | #13 — Initialize Posts service | Done | GitHub issue is closed as completed; implementation report is [ticket-13-completion-report.md](./implementation/ticket-13-completion-report.md). | Conflicting: GitHub shows Done, but the report says human review is still required. |
 
