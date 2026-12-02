@@ -48,6 +48,25 @@ For each task:
 7. **Report:** Summarize changed files, exact validation commands and outcomes, evidence, assumptions, deviations, and unresolved risks or questions.
 8. **Wait for human review and acceptance.** Do not describe work as accepted, merge it, or close its issue until the human does so or explicitly authorizes that action.
 
+### RPI phases and continuous steering
+
+Use Research → Plan → Implement as explicit phases:
+
+- **Research:** Inspect the issue, applicable instructions and accepted project context, relevant implementation, and current worktree. Separate verified facts from assumptions and unknowns. Do not implement while investigating.
+- **Plan:** State the bounded scope, affected files, dependencies, validation, assumptions, and decisions requiring approval. Obtain human approval before material product, scope, architecture, dependency, runtime, configuration, permission, or repository-policy decisions. If the task requires approval of the plan, do not implement until that approval is received.
+- **Implement:** Start only when task authorization is clear and required approvals are in place. Make only approved changes, validate against the acceptance criteria, report evidence and limitations, and wait for human review and acceptance.
+
+Throughout implementation, compare progress and proposed changes with the approved scope, acceptance criteria, and constraints at meaningful checkpoints and before consequential actions. Continue independently for routine in-scope work; pause and ask when new evidence would materially change the plan, a decision exceeds the approval received, or a required dependency or approval is unresolved.
+
+When work deviates from the approved plan or validation fails:
+
+1. Stop the affected work and preserve the exact failure or deviation evidence.
+2. Identify the cause and determine whether an in-scope correction is possible.
+3. Make and validate only an in-scope correction; rerun the failed check and relevant regression checks.
+4. If resolution requires broader scope or a material decision, or the issue remains unresolved, report the impact and options and ask the human before proceeding. Do not conceal failures, silently accept a deviation, or claim success without evidence.
+
+These phases and steering steps are behavioral guidance, not technical permission enforcement. Never claim that instructions alone prevent out-of-scope actions.
+
 ## 5. Scope, Decisions, and Stop Conditions
 
 - Follow the current task and its acceptance criteria. Do not add features or change approved product behavior.
@@ -71,3 +90,25 @@ Report observable evidence, not confidence alone:
 ## 7. Guidance, Enforcement, and Human Oversight
 
 This file is behavioral guidance for AI assistants, not a security boundary or technical enforcement mechanism. Technical restrictions depend on actual permissions, automation, and repository settings; verify those controls before claiming they prevent an action. Automated checks provide evidence for the behaviors they cover, not proof that all behavior is correct. Human oversight remains responsible for review, approvals, and acceptance.
+
+## 8. Project-State Reconstruction and Resumption
+
+When asked about project progress or to resume work, reconstruct the current state from repository and project evidence; do not claim to remember prior work without verifying it.
+
+1. Read this file and [`docs/project-status.md`](docs/project-status.md), if present.
+2. Inspect the current branch, working tree (including untracked files), and recent Git history. Distinguish local changes and commits from published work.
+3. Identify the relevant Epic, Story, acceptance criteria, and dependencies. Check GitHub issues and parent Epics when access is available.
+4. Inspect relevant implementation, discovery, architecture, and validation evidence. Respect each document's status; proposals and drafts are not approved decisions.
+5. Compare the sources. Report conflicts, dates, and unavailable evidence explicitly; label unverified status as unknown rather than guessing.
+6. Report the current Epic/Story and RPI phase when verified; distinguish the latest completed and accepted task from the latest task worked on, current local/unpublished work, and the next eligible task with its dependencies and approvals.
+
+Use these sources according to their responsibilities:
+
+- GitHub Issues are authoritative for issue lifecycle, acceptance, and recorded dependencies; Epics describe strategic scope and roadmap.
+- Git history records committed changes; the working tree records current uncommitted and untracked changes.
+- Accepted decisions and relevant project documents provide approved constraints and plans. Discovery documents provide findings; tests and CI runs provide validation evidence.
+- `docs/project-status.md` is a concise index and current-position summary. It does not override GitHub, Git, or the underlying evidence. Conversation history and temporary agent checklists are context, not project status.
+
+Keep lifecycle states distinct: planned, ready to start, in progress, implemented locally, validated locally, committed, pushed, pull request opened, reviewed/accepted, merged, and issue closed. Not every task requires every state. A local commit is not published; passing checks are not human acceptance; issue closure alone does not establish implementation quality.
+
+Update `docs/project-status.md` only from verified evidence. When starting work, record its approved scope, phase, dependencies, and decisions. After research or planning, link the findings or approved plan without claiming implementation. After implementation, record actual changes, validation results, and whether they are local or published. After human acceptance, record the acceptance evidence and identify the next eligible task. Keep the file concise and flag unresolved conflicts or unavailable sources instead of silently choosing between them.

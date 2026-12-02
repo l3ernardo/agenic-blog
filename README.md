@@ -4,7 +4,7 @@ This repository is an Agentic Engineering Lab for studying and applying AI-first
 
 ## Status
 
-Project foundation in progress. The Posts service has a minimal runnable Express server and local validation baseline. It does not yet implement post behavior. The other five application components remain scaffolds.
+Project foundation in progress. The Posts service has a minimal runnable Express server and local validation baseline. It does not yet implement post behavior. The other five application components remain scaffolds. See [Project Status and Next Steps](docs/project-status.md) for the current GitHub issue state, validation evidence, and recommended work sequence.
 
 ## Local Development Configuration
 
