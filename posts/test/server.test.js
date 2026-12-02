@@ -265,3 +265,7 @@ test(
     await assertInvalidPortExits('65536');
   },
 );
+
+test('temporary CI failure-path probe', () => {
+  assert.fail('Intentional temporary failure to verify GitHub Actions reporting');
+});
